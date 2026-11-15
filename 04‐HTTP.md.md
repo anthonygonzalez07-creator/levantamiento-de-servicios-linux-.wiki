@@ -39,7 +39,7 @@ graph LR
    ```
 3. **Asignación de permisos estándar:**
    ```bash
-   sudo chmod 644 /var/www/html/index.html /var/www/html/evidencia.jpg
+   sudo chmod 644 /var/www/html/index.html/*
    ```
 
 > **Evidencia 1: Estado del servicio `httpd` y archivos alojados en `/var/www/html/`**
