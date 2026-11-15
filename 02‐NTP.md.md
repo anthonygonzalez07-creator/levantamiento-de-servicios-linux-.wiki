@@ -41,6 +41,10 @@ graph LR
      w32tm /resync
      ```
 
+> **Evidencia 1: Configuración de `/etc/chrony.conf` y estado del servicio `chronyd`**
+> ![Evidencia 1 - Configuración Chrony](ruta-o-nombre-de-tu-imagen-1.png)
+> *Figura 1: Directivas `allow` y `local stratum 10` configuradas en CentOS Stream y servicio activo.*
+
 ---
 
 ## 03 Aseguramiento Seguridad SELinux/Firewall
@@ -54,6 +58,10 @@ graph LR
 sudo firewall-cmd --add-service=ntp --permanent
 sudo firewall-cmd --reload
 ```
+
+> **Evidencia 2: Habilitación del servicio NTP en Firewalld y clientes conectados**
+> ![Evidencia 2 - Firewall NTP y Clientes](ruta-o-nombre-de-tu-imagen-2.png)
+> *Figura 2: Regla `ntp` aplicada en Firewalld y salida de `chronyc clients` / `chronyc tracking`.*
 
 ---
 
@@ -70,7 +78,10 @@ sudo firewall-cmd --reload
    ```cmd
    w32tm /query /status
    ```
-   *(Insertar aquí captura del antes y después del reloj en Windows y salida de `w32tm /query /status`)*
+
+> **Evidencia 3: Sincronización exitosa del reloj en Windows**
+> ![Evidencia 3 - Sincronización Windows](ruta-o-nombre-de-tu-imagen-3.png)
+> *Figura 3: Comparativa del reloj corregido en Windows y salida de `w32tm /query /status` apuntando al servidor CentOS.*
 
 ### Plan de Contingencia (Troubleshooting)
 * **Error 1: `El equipo no se sincronizó porque no había datos de hora disponibles` en Windows.**
@@ -82,3 +93,4 @@ sudo firewall-cmd --reload
 * **Error 3: Desfase horario rompe validaciones SSL/TLS o Kerberos en producción.**
   * *Causa:* Deriva de reloj superior a 5 minutos entre servidor y cliente.
   * *Solución:* Forzar salto inmediato de reloj en Chrony con `sudo chronyc makestep`.
+
