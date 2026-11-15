@@ -111,7 +111,7 @@ graph LR
 
 
 
-> *Figura 1: Creación de certificado SSL, usuario `ftp_estudiante` con `/sbin/nologin` y estado activo (`active`) de `vsftpd`, `httpd` y `chronyd`.*
+> 
 
 ---
 
@@ -141,7 +141,7 @@ sudo setsebool -P ftpd_full_access on
 
 <img width="825" height="377" alt="conecionexitosadeftp" src="https://github.com/user-attachments/assets/5f2b0ff2-08e2-4690-ba1b-807c8ea72ac0" />
 
-> *Figura 2: Salida de `firewall-cmd --list-all` mostrando servicios `ftp`, `http`, `ntp`, puertos pasivos `40000-40100/tcp` y booleano `ftpd_full_access` activo.*
+> 
 
 ---
 
@@ -158,7 +158,7 @@ sudo setsebool -P ftpd_full_access on
 
 
 
-> *Figura 3: Sesión FTPS cifrada exitosa, rechazo de acceso SSH, visualización de página HTTP y sincronización NTP verificada.*
+> 
 
 ### Plan de Contingencia (Troubleshooting)
 * **Error 1: `530 Login incorrect` a pesar de ingresar la contraseña correcta.**
