@@ -104,7 +104,13 @@ graph LR
    ```
 
 > **Evidencia 1: Configuración de servicios (`vsftpd`, `httpd`, `chronyd`), certificado TLS y usuario restringido**
-> ![Evidencia 1 - Configuración Servicios](ruta-o-nombre-de-tu-imagen-1.png)
+<img width="743" height="362" alt="verificaciondevsftp" src="https://github.com/user-attachments/assets/18c3129f-d3ab-4a01-b60d-9d92f326958c" />
+<img width="605" height="116" alt="usuarioftp" src="https://github.com/user-attachments/assets/0c4d0799-1f42-47a8-a21d-c986a1e4e2ec" />
+ 
+<img width="1258" height="373" alt="restricciondeaccesodeusuarioftp" src="https://github.com/user-attachments/assets/9e6ee071-788e-4744-a0e9-c2d01a748d81" />
+
+
+
 > *Figura 1: Creación de certificado SSL, usuario `ftp_estudiante` con `/sbin/nologin` y estado activo (`active`) de `vsftpd`, `httpd` y `chronyd`.*
 
 ---
@@ -129,7 +135,12 @@ sudo setsebool -P ftpd_full_access on
 ```
 
 > **Evidencia 2: Reglas de puertos/servicios en Firewalld y booleano SELinux**
-> ![Evidencia 2 - Firewall y SELinux](ruta-o-nombre-de-tu-imagen-2.png)
+
+
+<img width="743" height="362" alt="verificaciondevsftp" src="https://github.com/user-attachments/assets/788061a9-ff3b-4e6d-9899-921dc6a47525" />
+
+<img width="825" height="377" alt="conecionexitosadeftp" src="https://github.com/user-attachments/assets/5f2b0ff2-08e2-4690-ba1b-807c8ea72ac0" />
+
 > *Figura 2: Salida de `firewall-cmd --list-all` mostrando servicios `ftp`, `http`, `ntp`, puertos pasivos `40000-40100/tcp` y booleano `ftpd_full_access` activo.*
 
 ---
@@ -141,8 +152,12 @@ sudo setsebool -P ftpd_full_access on
 2. **Prueba negativa de acceso a consola (SSH):** Intentar iniciar sesión SSH con `ftp_estudiante` (`ssh ftp_estudiante@IP_SERVIDOR`) y verificar el rechazo inmediato (`This account is currently not available`).
 3. **Prueba de disponibilidad Web y Sincronización NTP:** Acceder desde el navegador cliente a `http://IP_SERVIDOR` verificando la carga del sitio y ejecutar `chronyc tracking` en el servidor para confirmar el sincronismo horario (`Leap status: Normal`).
 
-> **Evidencia 3: Transferencia FTPS en MobaXterm, bloqueo SSH, carga Web y estado NTP**
-> ![Evidencia 3 - Pruebas Integrales](ruta-o-nombre-de-tu-imagen-3.png)
+> **Evidencia 3: Transferencia FTPS en MobaXterm, bloqueo de SSH**
+<img width="867" height="292" alt="transferenciadearchivoftp" src="https://github.com/user-attachments/assets/2aff81d4-be30-4ca8-aeee-17bb83ac658f" />
+<img width="886" height="603" alt="contenidocompartidoftp" src="https://github.com/user-attachments/assets/340077d2-b0e5-481f-9246-dfe203482736" />
+
+
+
 > *Figura 3: Sesión FTPS cifrada exitosa, rechazo de acceso SSH, visualización de página HTTP y sincronización NTP verificada.*
 
 ### Plan de Contingencia (Troubleshooting)
