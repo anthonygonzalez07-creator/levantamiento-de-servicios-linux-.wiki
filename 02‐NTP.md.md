@@ -70,7 +70,7 @@ sudo firewall-cmd --reload
 
 
 
-> *Figura 2: Regla `ntp` aplicada en Firewalld y salida de `chronyc clients` / `chronyc tracking`.*
+> 
 
 ---
 
@@ -93,7 +93,7 @@ sudo firewall-cmd --reload
 <img width="721" height="340" alt="servidorchoryd5" src="https://github.com/user-attachments/assets/b45f5849-1e7b-4ee1-b9ed-ce0c82a4d4f1" />
 <img width="427" height="147" alt="servidorchoryd7" src="https://github.com/user-attachments/assets/2b03968d-9343-4110-b534-b89758e9d4e9" />
 
-> *Figura 3: Comparativa del reloj corregido en Windows y salida de `w32tm /query /status` apuntando al servidor CentOS.*
+> 
 
 ### Plan de Contingencia (Troubleshooting)
 * **Error 1: `El equipo no se sincronizó porque no había datos de hora disponibles` en Windows.**
