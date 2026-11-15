@@ -5,20 +5,20 @@
 
 ```mermaid
 graph LR
-    subgraph Cliente [Estación de Administración]
-        A[Cliente MobaXterm / Navegador]
+    subgraph Cliente ["Estación de Administración"]
+        A["Cliente MobaXterm / Navegador"]
     end
 
-    subgraph Servidor [Servidor CentOS Stream]
+    subgraph Servidor ["Servidor CentOS Stream"]
         direction TB
-        B[Demonio vsftpd<br>FTPS / Almacenamiento]
-        C[Servicio httpd<br>Servidor Web Apache]
-        D[Servicio chronyd<br>Sincronización Horaria]
-        E[/sbin/nologin<br>Usuario: ftp_estudiante]
+        B["Demonio vsftpd<br>FTPS / Almacenamiento"]
+        C["Servicio httpd<br>Servidor Web Apache"]
+        D["Servicio chronyd<br>Sincronización Horaria"]
+        E["/sbin/nologin<br>Usuario: ftp_estudiante"]
     end
 
-    subgraph Externo [Infraestructura Red]
-        F((Servidores NTP<br>pool.ntp.org))
+    subgraph Externo ["Infraestructura Red"]
+        F(("Servidores NTP<br>pool.ntp.org"))
     end
 
     A -- "TCP/21 (Control + TLS)<br>TCP/40000-40100 (Datos Pasivos)" --> B
@@ -28,12 +28,6 @@ graph LR
     D <-- "UDP/123 (NTP)" --> F
 ```
 
-* **Requisitos previos:**
-  * Sistema operativo CentOS Stream actualizado con acceso `root` o `sudo`.
-  * Paquetes `vsftpd`, `openssl`, `httpd` y `chrony` instalados.
-  * Usuario local `ftp_estudiante` sin intérprete de comandos interactivo.
-
----
 
 ## 02 Despliegue y Configuración
 
