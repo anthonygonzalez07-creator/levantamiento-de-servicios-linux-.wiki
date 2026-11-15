@@ -51,7 +51,7 @@ graph LR
 > 
 <img width="661" height="419" alt="figura1delserverhttp" src="https://github.com/user-attachments/assets/603d3a99-3327-403d-83ba-becba931ff17" />
 
-> *Figura 1: Servicio `httpd` activo (running) y verificación de permisos `644` en `index.html` e imagen.*
+> 
 
 ---
 
@@ -94,8 +94,7 @@ sudo firewall-cmd --reload
 > 
 <img width="1600" height="895" alt="serverhttp" src="https://github.com/user-attachments/assets/4704f707-b7ea-4dcd-8768-0bff23915cb4" />
 
-> *Figura 3: Validación de cabecera `200 OK` con `curl -I` y visualización de la página personalizada desde Windows.*
-
+>
 ### Plan de Contingencia (Troubleshooting)
 * **Error 1: `403 Forbidden` al intentar cargar `index.html` o la imagen.**
   * *Causa:* El archivo fue movido (no copiado) desde `/home` conservando el contexto SELinux `user_home_t`, o carece de permisos de lectura para otros (`644`).
