@@ -42,7 +42,10 @@ graph LR
      ```
 
 > **Evidencia 1: Configuración de `/etc/chrony.conf` y estado del servicio `chronyd`**
-> ![Evidencia 1 - Configuración Chrony](ruta-o-nombre-de-tu-imagen-1.png)
+<img width="838" height="568" alt="servidorchoryd1" src="https://github.com/user-attachments/assets/d00cac29-a5c5-439a-b278-780af4080069" />
+
+<img width="718" height="273" alt="servidorchoryd2" src="https://github.com/user-attachments/assets/d685a37c-fad8-4522-b0ce-c3b7a4737bce" />
+ 
 > *Figura 1: Directivas `allow` y `local stratum 10` configuradas en CentOS Stream y servicio activo.*
 
 ---
@@ -60,7 +63,13 @@ sudo firewall-cmd --reload
 ```
 
 > **Evidencia 2: Habilitación del servicio NTP en Firewalld y clientes conectados**
-> ![Evidencia 2 - Firewall NTP y Clientes](ruta-o-nombre-de-tu-imagen-2.png)
+
+<img width="553" height="288" alt="servidorchoryd3" src="https://github.com/user-attachments/assets/763ec52c-3ea9-4a6b-acd4-dbd44dbdd128" />
+
+<img width="642" height="66" alt="servidorchoryd4" src="https://github.com/user-attachments/assets/d0aca3ed-5c2a-489c-a412-0e3d844fbc7f" />
+
+
+
 > *Figura 2: Regla `ntp` aplicada en Firewalld y salida de `chronyc clients` / `chronyc tracking`.*
 
 ---
@@ -80,7 +89,10 @@ sudo firewall-cmd --reload
    ```
 
 > **Evidencia 3: Sincronización exitosa del reloj en Windows**
-> ![Evidencia 3 - Sincronización Windows](ruta-o-nombre-de-tu-imagen-3.png)
+> 
+<img width="721" height="340" alt="servidorchoryd5" src="https://github.com/user-attachments/assets/b45f5849-1e7b-4ee1-b9ed-ce0c82a4d4f1" />
+<img width="427" height="147" alt="servidorchoryd7" src="https://github.com/user-attachments/assets/2b03968d-9343-4110-b534-b89758e9d4e9" />
+
 > *Figura 3: Comparativa del reloj corregido en Windows y salida de `w32tm /query /status` apuntando al servidor CentOS.*
 
 ### Plan de Contingencia (Troubleshooting)
