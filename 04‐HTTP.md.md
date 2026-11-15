@@ -43,7 +43,9 @@ graph LR
    ```
 
 > **Evidencia 1: Estado del servicio `httpd` y archivos alojados en `/var/www/html/`**
-> ![Evidencia 1 - Estado Apache y Archivos](ruta-o-nombre-de-tu-imagen-1.png)
+> 
+<img width="661" height="419" alt="figura1delserverhttp" src="https://github.com/user-attachments/assets/603d3a99-3327-403d-83ba-becba931ff17" />
+
 > *Figura 1: Servicio `httpd` activo (running) y verificación de permisos `644` en `index.html` e imagen.*
 
 ---
@@ -63,7 +65,12 @@ sudo firewall-cmd --reload
 ```
 
 > **Evidencia 2: Contextos SELinux (`httpd_sys_content_t`) y regla HTTP en Firewalld**
-> ![Evidencia 2 - SELinux y Firewall Apache](ruta-o-nombre-de-tu-imagen-2.png)
+>
+<img width="650" height="413" alt="servidorhttp3" src="https://github.com/user-attachments/assets/46bf661f-36f0-4231-a1fb-c30d588388df" />
+
+<img width="485" height="392" alt="Captura de pantalla 2026-11-15 151528" src="https://github.com/user-attachments/assets/eec4e1fd-80c8-44ab-b1b6-3608cd545cac" />
+
+
 > *Figura 2: Salida de `ls -Z /var/www/html/` mostrando etiquetas `httpd_sys_content_t` y servicio `http` abierto en Firewalld.*
 
 ---
@@ -79,7 +86,9 @@ sudo firewall-cmd --reload
 2. **Visualización desde el navegador del equipo anfitrión:** Acceso a `http://192.168.1.Y` mostrando el nombre del estudiante y la imagen cargada correctamente.
 
 > **Evidencia 3: Respuesta `HTTP/1.1 200 OK` y sitio cargado en el navegador**
-> ![Evidencia 3 - Sitio Web en Navegador](ruta-o-nombre-de-tu-imagen-3.png)
+> 
+<img width="1600" height="895" alt="serverhttp" src="https://github.com/user-attachments/assets/4704f707-b7ea-4dcd-8768-0bff23915cb4" />
+
 > *Figura 3: Validación de cabecera `200 OK` con `curl -I` y visualización de la página personalizada desde Windows.*
 
 ### Plan de Contingencia (Troubleshooting)
