@@ -45,6 +45,10 @@ graph LR
    sudo systemctl restart vsftpd
    ```
 
+> **Evidencia 1: Configuración de `vsftpd.conf`, usuario restringido y estado del servicio**
+> ![Evidencia 1 - Configuración vsftpd](ruta-o-nombre-de-tu-imagen-1.png)
+> *Figura 1: Creación del usuario `ftp_estudiante` con `/sbin/nologin` y servicio `vsftpd` activo.*
+
 ---
 
 ## 03 Aseguramiento Seguridad SELinux/Firewall
@@ -62,6 +66,10 @@ sudo firewall-cmd --reload
 sudo setsebool -P ftpd_full_access on
 ```
 
+> **Evidencia 2: Reglas de puertos pasivos en Firewalld y booleano SELinux**
+> ![Evidencia 2 - Firewall y SELinux FTP](ruta-o-nombre-de-tu-imagen-2.png)
+> *Figura 2: Puertos `40000-40100/tcp` habilitados en Firewalld y booleano `ftpd_full_access` activo.*
+
 ---
 
 ## 04 Pruebas de Aceptación y Troubleshooting
@@ -69,7 +77,10 @@ sudo setsebool -P ftpd_full_access on
 ### Casos de Prueba (QA)
 1. **Prueba de transferencia en modo pasivo desde MobaXterm (FTP):** Subida y descarga de un archivo de prueba en `/home/ftp_estudiante`.
 2. **Prueba negativa de acceso a consola (SSH):** Intentar iniciar sesión SSH con `ftp_estudiante` y verificar el rechazo inmediato del sistema.
-   *(Insertar aquí capturas de MobaXterm transfiriendo archivos por FTP y rechazando el acceso por SSH)*
+
+> **Evidencia 3: Transferencia de archivos en MobaXterm y bloqueo de acceso SSH**
+> ![Evidencia 3 - Pruebas FTP y SSH](ruta-o-nombre-de-tu-imagen-3.png)
+> *Figura 3: Transferencia exitosa mediante sesión FTP pasiva y rechazo de inicio de sesión interactiva por SSH.*
 
 ### Plan de Contingencia (Troubleshooting)
 * **Error 1: `530 Login incorrect` a pesar de ingresar la contraseña correcta.**
@@ -81,3 +92,4 @@ sudo setsebool -P ftpd_full_access on
 * **Error 3: Fallo al listar directorios después de autenticar en modo pasivo.**
   * *Causa:* SELinux bloquea la escritura/lectura en directorios home o el rango pasivo `40000-40100` está cerrado en el cortafuegos.
   * *Solución:* Activar `sudo setsebool -P ftpd_full_access on` y abrir el rango de puertos TCP en `firewalld`.
+
