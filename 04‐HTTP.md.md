@@ -21,21 +21,24 @@ graph LR
    sudo dnf install -y httpd
    sudo systemctl enable --now httpd
    ```
-2. **Creación de la página personalizada `/var/www/html/index.html`:**
-   ```html
-   <!DOCTYPE html>
-   <html lang="es">
-   <head>
-       <meta charset="UTF-8">
-       <title>Práctica 3 - Sistemas Operativos I</title>
-   </head>
-   <body>
-       <h1>Servidor Web Corporativo - CentOS Stream</h1>
-       <p><strong>Estudiante:</strong> Nombres y Apellidos Completos</p>
-       <p><strong>Asignatura:</strong> Sistemas Operativos I - UCUENCA TEC</p>
-       <img src="evidencia.jpg" alt="Evidencia de laboratorio" width="450">
-   </body>
-   </html>
+2. **modificacion de la paguina de centos que tiene por defecto:**
+   ```<!-- CÓDIGO MODIFICADO (Resultado en la segunda imagen) -->
+<header>
+  <div class="logo">
+    <img src="../img/centos-logo.png" alt="CentOS">
+    <!-- Se cambió el texto del logotipo -->
+    <span>QUENATEC</span> 
+  </div>
+</header>
+
+<section class="hero">
+  <!-- Se reemplazó el encabezado principal <h1> -->
+  <h1>PAGINA EN MANTENIMIENTO POR JORGE Y ANTHONY</h1>
+  <p>
+    CentOS Stream es una distribución de entrega continua. Se encuentra un paso adelante en el desarrollo de Red Hat Enterprise Linux (RHEL), entre Fedora Linux y RHEL. Para los interesados en participar y colaborar en el ecosistema RHEL, CentOS Stream es la plataforma donde tiene lugar la innovación.
+  </p>
+</section>
+
    ```
 3. **Asignación de permisos estándar:**
    ```bash
