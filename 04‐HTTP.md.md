@@ -42,6 +42,10 @@ graph LR
    sudo chmod 644 /var/www/html/index.html /var/www/html/evidencia.jpg
    ```
 
+> **Evidencia 1: Estado del servicio `httpd` y archivos alojados en `/var/www/html/`**
+> ![Evidencia 1 - Estado Apache y Archivos](ruta-o-nombre-de-tu-imagen-1.png)
+> *Figura 1: Servicio `httpd` activo (running) y verificación de permisos `644` en `index.html` e imagen.*
+
 ---
 
 ## 03 Aseguramiento Seguridad SELinux/Firewall
@@ -58,6 +62,10 @@ sudo firewall-cmd --add-service=http --permanent
 sudo firewall-cmd --reload
 ```
 
+> **Evidencia 2: Contextos SELinux (`httpd_sys_content_t`) y regla HTTP en Firewalld**
+> ![Evidencia 2 - SELinux y Firewall Apache](ruta-o-nombre-de-tu-imagen-2.png)
+> *Figura 2: Salida de `ls -Z /var/www/html/` mostrando etiquetas `httpd_sys_content_t` y servicio `http` abierto en Firewalld.*
+
 ---
 
 ## 04 Pruebas de Aceptación y Troubleshooting
@@ -69,7 +77,10 @@ sudo firewall-cmd --reload
    ```
    *(Respuesta esperada: `HTTP/1.1 200 OK`)*
 2. **Visualización desde el navegador del equipo anfitrión:** Acceso a `http://192.168.1.Y` mostrando el nombre del estudiante y la imagen cargada correctamente.
-   *(Insertar aquí captura del navegador web y de la salida de `curl -I`)*
+
+> **Evidencia 3: Respuesta `HTTP/1.1 200 OK` y sitio cargado en el navegador**
+> ![Evidencia 3 - Sitio Web en Navegador](ruta-o-nombre-de-tu-imagen-3.png)
+> *Figura 3: Validación de cabecera `200 OK` con `curl -I` y visualización de la página personalizada desde Windows.*
 
 ### Plan de Contingencia (Troubleshooting)
 * **Error 1: `403 Forbidden` al intentar cargar `index.html` o la imagen.**
