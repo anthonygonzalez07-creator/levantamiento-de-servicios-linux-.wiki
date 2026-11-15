@@ -92,4 +92,3 @@ sudo setsebool -P ftpd_full_access on
 * **Error 3: Fallo al listar directorios después de autenticar en modo pasivo.**
   * *Causa:* SELinux bloquea la escritura/lectura en directorios home o el rango pasivo `40000-40100` está cerrado en el cortafuegos.
   * *Solución:* Activar `sudo setsebool -P ftpd_full_access on` y abrir el rango de puertos TCP en `firewalld`.
-
