@@ -5,8 +5,8 @@
 
 ```mermaid
 graph LR
-    A[Navegador Web Windows<br>http://192.168.1.Y] -- TCP/80 HTTP --> B[Servidor CentOS Stream<br>Demonio httpd]
-    B --> C[/var/www/html/<br>index.html + imagen]
+    A["Navegador Web Windows<br>http://192.168.1.Y"] -- "TCP/80 HTTP" --> B["Servidor CentOS Stream<br>Demonio httpd"]
+    B --> C["/var/www/html/<br>index.html + imagen"]
 ```
 
 * **Requisitos previos:**
@@ -21,8 +21,10 @@ graph LR
    sudo dnf install -y httpd
    sudo systemctl enable --now httpd
    ```
-2. **modificacion de la paguina de centos que tiene por defecto:**
-   ```<!-- CÓDIGO MODIFICADO -->
+2. modificacion de la paguina de centos que tiene por defecto:
+
+```html
+<!-- CÓDIGO MODIFICADO -->
 <header>
   <div class="logo">
     <img src="../img/centos-logo.png" alt="CentOS">
@@ -38,7 +40,8 @@ graph LR
     CentOS Stream es una distribución de entrega continua. Se encuentra un paso adelante en el desarrollo de Red Hat Enterprise Linux (RHEL), entre Fedora Linux y RHEL. Para los interesados en participar y colaborar en el ecosistema RHEL, CentOS Stream es la plataforma donde tiene lugar la innovación.
   </p>
 </section>
-   ```
+```
+
 3. **Asignación de permisos estándar:**
    ```bash
    sudo chmod 644 /var/www/html/index.html/*
